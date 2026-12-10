@@ -192,3 +192,12 @@ h1 { font-family: var(--serif); font-size: 31px; line-height: 1.05; letter-spaci
   .miss-body strong { font-size: 15px; }
   .miss-body span { font-size: 12px; }
 }
+
+@keyframes pieceDrop {
+  0% { transform: scale(1.35); opacity: .4; }
+  60% { transform: scale(0.96); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.piece-drop { animation: pieceDrop .18s ease-out; }
+.square { transition: box-shadow .12s ease; }
+.mv, .branch-btn, .side-btn { transition: background .12s ease; }

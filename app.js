@@ -135,7 +135,8 @@ function boardHtml(fen, opts = {}) {
       if (opts.targets?.includes(sqName)) cls.push('target');
       const coordF = r === 7 ? `<span class="coord file">${FILES[f]}</span>` : '';
       const coordR = f === 0 ? `<span class="coord rank">${rank}</span>` : '';
-      const img = piece ? `<img class="piece" src="pieces/${piece.color}${piece.type.toUpperCase()}.svg" alt="">` : '';
+      const isMoved = opts.lastMove && opts.lastMove[1] === sqName;
+      const img = piece ? `<img class="piece ${isMoved ? 'piece-drop' : ''}" src="pieces/${piece.color}${piece.type.toUpperCase()}.svg" alt="">` : '';
       squares.push(`<div class="${cls.join(' ')}" data-square="${sqName}">${img}${coordR}${coordF}</div>`);
     }
   }
@@ -480,6 +481,30 @@ function toast(text) {
   clearTimeout(toast.t);
   toast.t = setTimeout(() => el.classList.remove('show'), 2400);
 }
+let audioCtx = null;
+function playSound(capture) {
+  try {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const t = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.type = 'sine';
+    osc.frequency.value = capture ? 160 : 220;
+    gain.gain.setValueAtTime(0.28, t);
+    gain.gain.exponentialRampToValueAtTime(0.001, t + (capture ? 0.16 : 0.11));
+    osc.start(t); osc.stop(t + 0.2);
+    const osc2 = audioCtx.createOscillator();
+    const gain2 = audioCtx.createGain();
+    osc2.connect(gain2); gain2.connect(audioCtx.destination);
+    osc2.type = 'triangle';
+    osc2.frequency.value = capture ? 90 : 140;
+    gain2.gain.setValueAtTime(0.15, t);
+    gain2.gain.exponentialRampToValueAtTime(0.001, t + 0.09);
+    osc2.start(t); osc2.stop(t + 0.1);
+  } catch {}
+}
 function evalText(v) { return (v > 0 ? '+' : '') + v.toFixed(1); }
 function esc(s) { return String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
 
@@ -623,6 +648,7 @@ function trainClick(sq) {
     t.cursor++;
     t.wrongThisMove = 0;
     t.lastFeedback = 'correct';
+    playSound(false);
     t.revealNoteIdx = t.cursor - 1;
     reduceIfDrillCredit(nextNode);
     advanceOpponent();
@@ -632,6 +658,7 @@ function trainClick(sq) {
   }, () => {
     t.wrongThisMove++;
     t.lastFeedback = 'wrong';
+    playSound(true);
     t.mistakes.push(nextNode);
     addMistake(nextNode, t.leaf.lineName || 'Vienna line');
     render();
@@ -645,6 +672,7 @@ function missClick(sq) {
   const node = findMistakeNode(item);
   tryUserMove(sq, node, () => {
     reduceMistake(node);
+    playSound(false);
     bumpProgress('drillsCorrect');
     toast('Correct — count reduced');
     ms.index++;
