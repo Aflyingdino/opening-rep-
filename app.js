@@ -98,7 +98,7 @@ function renderPosition(fen) {
   return chess.board();
 }
 function squareColor(file, rank) {
-  return (file + rank) % 2 === 1 ? 'light' : 'dark';
+  return (file + rank) % 2 === 1 ? 'dark' : 'light';
 }
 function arrowSvg(arrows, highlights) {
   if (!arrows?.length && !highlights?.length) return '';
