@@ -82,7 +82,7 @@ function bumpProgress(field) {
 
 const state = {
   screen: 'home',
-  path: [opening.tree],
+  path: [],
   selected: null,
   orientation: 'w',
   train: null,
