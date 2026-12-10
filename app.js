@@ -176,14 +176,12 @@ function shellHtml(inner) {
           <div class="opening-mark">V</div>
           <div><strong>Vienna Game</strong><span>White · ${NODES.length} positions</span></div>
         </div>
-        <div class="sidebar-label">Modes</div>
+        <div class="sidebar-label">What do you want to do?</div>
         <div class="side-list">
-          <button class="side-btn ${state.screen === 'explore' ? 'active' : ''}" data-nav="explore">Study &amp; explore</button>
-          <button class="side-btn ${state.screen === 'train' ? 'active' : ''}" data-nav="train">Train lines</button>
-          <button class="side-btn ${state.screen === 'mistakes' ? 'active' : ''}" data-nav="mistakes">Trouble spots ${mistakes ? `<span class="count bad">${mistakes}</span>` : '<span class="count">0</span>'}</button>
+          <button class="side-btn ${state.screen === 'explore' ? 'active' : ''}" data-nav="explore"><span><b>Study</b><i>browse lines &amp; ideas</i></span></button>
+          <button class="side-btn ${state.screen === 'train' ? 'active' : ''}" data-nav="train"><span><b>Practice</b><i>memorise by repetition</i></span></button>
+          <button class="side-btn ${state.screen === 'mistakes' ? 'active' : ''}" data-nav="mistakes"><span><b>Trouble spots</b><i>moves you keep missing</i></span>${mistakes ? `<span class="count bad">${mistakes}</span>` : ''}</button>
         </div>
-        <div class="section-rule"></div>
-        <div class="sidebar-note">Theory follows modern Vienna practice — the lines and ideas as given in specialised Vienna Game courses and master practice, not encyclopedia summaries.</div>
       </aside>
       ${inner}
     </div>
@@ -203,8 +201,8 @@ function exploreHtml() {
       <div class="breadcrumb"><span>Vienna Game</span><span>›</span><span class="current">Study &amp; explore</span></div>
       <div class="main-title-row">
         <div>
-          <div class="eyebrow">White repertoire · 1.e4 e5 2.Nc3</div>
-          <h1>Vienna Game</h1>
+          <div class="eyebrow">Studying · Vienna Game · White</div>
+          <h1>${esc(displayName(node))}</h1>
         </div>
       </div>
       <div class="explore-grid">
@@ -227,7 +225,6 @@ function exploreHtml() {
           </div>
           <div class="lesson">
             <div>
-              <h2>${esc(mainlineLabel)}</h2>
               <p>${esc(node.note)}</p>
             </div>
           </div>
@@ -240,7 +237,7 @@ function exploreHtml() {
           </div>
           ${children.length ? `
           <div class="branch-card">
-            <div class="branch-title">${node.color === 'b' || chess.turn() === 'w' ? 'Continuations' : 'Continuations'}</div>
+            <div class="branch-title">Where to go next — click a move</div>
             ${children.map((c, i) => `
               <button class="branch-btn" data-branch="${i}">
                 <span class="branch-san">${c.color === 'w' ? Math.floor(c.ply / 2) + 1 + '.' : ''}${esc(c.san)}</span>
@@ -267,11 +264,11 @@ function trainSetupHtml() {
   const inner = `
   <main class="main">
     <div class="breadcrumb"><span>Vienna Game</span><span>›</span><span class="current">Train lines</span></div>
-    <h1 class="train-h">Choose what to practice</h1>
-    <p class="train-sub">Pick one or more variations. Lines you select together are mixed in the same session — the trainer picks a random path through your selection each round, so you learn to recognise positions rather than memorise one sequence.</p>
+    <h1 class="train-h">Practice the Vienna</h1>
+    <p class="train-sub">Two steps: pick what, then pick how.</p>
     <div class="train-grid">
       <div class="train-setup-card">
-        <div class="setup-title">Variations &amp; sidelines</div>
+        <div class="setup-title"><span class="step-num">1</span> Choose variations — they're mixed into one session</div>
         <label class="var-row mainline-row">
           <input type="checkbox" data-var-check="mainline" ${sel.has('mainline') ? 'checked' : ''}>
           <span class="var-name">Main line — Vienna Gambit, 5...Be7</span>
@@ -280,7 +277,7 @@ function trainSetupHtml() {
         ${rows}
       </div>
       <div class="train-setup-card">
-        <div class="setup-title">How to practice</div>
+        <div class="setup-title"><span class="step-num">2</span> Choose how — clicking one starts immediately</div>
         <div class="mode-list">
           <button class="mode" data-start-mode="progression"><div class="mode-icon">⇢</div><div class="mode-text"><strong>Full progression</strong><span>Learn move by move → recall test → solo. The complete repetition cycle.</span></div></button>
           <button class="mode" data-start-mode="teach"><div class="mode-icon">↗</div><div class="mode-text"><strong>Teach me</strong><span>Each move explained and shown, you play it. First contact with a line.</span></div></button>
@@ -397,7 +394,7 @@ function trainScreenHtml() {
         <div class="board-wrap">
           <div class="board" id="board">${boardHtml(fen, { lastMove, arrows, selected: state.selected })}</div>
           <div class="board-under">
-            <div class="turn-pill">${t.finished ? 'Line finished' : waiting ? 'Your move as White' : '…'}</div>
+            <div class="turn-pill big">${t.finished ? 'Line finished' : waiting ? 'Your move — play it on the board' : '…'}</div>
             <div class="board-actions"><button data-hint="true" ${teach ? 'disabled' : ''}>hint</button><button data-restart-line="true">↺</button></div>
           </div>
         </div>
@@ -420,7 +417,7 @@ function trainScreenHtml() {
             <div class="ss-row"><span>Mode</span><b>${esc(t.mode)}</b></div>
           </div>
         </div>
-        <div class="branch-card"><div class="branch-title">Why these moves?</div><p class="branch-end">Every position in this line comes with the practical idea behind it — in teach mode it appears before you move; in harder modes it is revealed after.</p></div>
+
       </div>
     </div>
   </main>`;
