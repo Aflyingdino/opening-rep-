@@ -81,7 +81,7 @@ function bumpProgress(field) {
 }
 
 const state = {
-  screen: 'explore',
+  screen: 'home',
   path: [opening.tree],
   selected: null,
   orientation: 'w',
@@ -155,10 +155,44 @@ function moveListHtml(path, currentIdx, clickable = true) {
 
 function render() {
   const app = document.querySelector('#app');
-  if (state.screen === 'train') app.innerHTML = trainScreenHtml();
+  if (state.screen === 'home') app.innerHTML = homeHtml();
+  else if (state.screen === 'train') app.innerHTML = trainScreenHtml();
   else if (state.screen === 'mistakes') app.innerHTML = mistakesHtml();
   else app.innerHTML = exploreHtml();
   bindEvents();
+}
+
+function homeHtml() {
+  const mistakes = mistakeList().length;
+  return `
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand"><div class="brand-mark">♞</div><div class="brand-name">Opening Rep</div></div>
+    </header>
+    <main class="home">
+      <div class="eyebrow">White repertoire</div>
+      <h1>Vienna Game</h1>
+      <p class="train-sub">1.e4 e5 2.Nc3 — ${NODES.length} positions, every move with the idea behind it.</p>
+      <div class="home-grid">
+        <button class="home-card" data-nav="explore">
+          <div class="home-card-title">Study</div>
+          <p>Browse the lines. Every move explained, branch into any variation.</p>
+          <span class="home-go">Open →</span>
+        </button>
+        <button class="home-card" data-nav="train">
+          <div class="home-card-title">Practice</div>
+          <p>Memorise by repetition — learn, recall, solo. Pick any variations to mix.</p>
+          <span class="home-go">Start →</span>
+        </button>
+        <button class="home-card" data-nav="mistakes">
+          <div class="home-card-title">Trouble spots ${mistakes ? `<span class="count bad">${mistakes}</span>` : ''}</div>
+          <p>Drill the moves you get wrong most, until they're gone.</p>
+          <span class="home-go">Drill →</span>
+        </button>
+      </div>
+    </main>
+  </div>
+  <div class="toast" id="toast"></div>`;
 }
 
 function shellHtml(inner) {
@@ -169,20 +203,13 @@ function shellHtml(inner) {
       <div class="brand"><div class="brand-mark">♞</div><div class="brand-name">Opening Rep</div></div>
       <div class="brand-sub">personal opening trainer</div>
     </header>
-    <div class="layout2">
-      <aside class="sidebar">
-        <div class="sidebar-label">Repertoire</div>
-        <div class="opening-card ${state.screen !== 'home' ? 'active' : ''}" data-home="true">
-          <div class="opening-mark">V</div>
-          <div><strong>Vienna Game</strong><span>White · ${NODES.length} positions</span></div>
-        </div>
-        <div class="sidebar-label">What do you want to do?</div>
-        <div class="side-list">
-          <button class="side-btn ${state.screen === 'explore' ? 'active' : ''}" data-nav="explore"><span><b>Study</b><i>browse lines &amp; ideas</i></span></button>
-          <button class="side-btn ${state.screen === 'train' ? 'active' : ''}" data-nav="train"><span><b>Practice</b><i>memorise by repetition</i></span></button>
-          <button class="side-btn ${state.screen === 'mistakes' ? 'active' : ''}" data-nav="mistakes"><span><b>Trouble spots</b><i>moves you keep missing</i></span>${mistakes ? `<span class="count bad">${mistakes}</span>` : ''}</button>
-        </div>
-      </aside>
+    <div class="layout3">
+      <nav class="sidenav">
+        <button class="snv" data-nav="home">&larr; Menu</button>
+        <button class="snv ${state.screen === 'explore' ? 'active' : ''}" data-nav="explore">Study</button>
+        <button class="snv ${state.screen === 'train' ? 'active' : ''}" data-nav="train">Practice</button>
+        <button class="snv ${state.screen === 'mistakes' ? 'active' : ''}" data-nav="mistakes">Trouble spots ${mistakes ? `<span class="count bad">${mistakes}</span>` : ''}</button>
+      </nav>
       ${inner}
     </div>
   </div>
@@ -724,7 +751,8 @@ function bindEvents() {
   document.querySelectorAll('[data-nav]').forEach(el =>
     el.addEventListener('click', () => {
       const nav = el.dataset.nav;
-      if (nav === 'train') { state.screen = 'train'; state.train = null; }
+      if (nav === 'home') { state.screen = 'home'; state.train = null; state.mistakeSession = null; }
+      else if (nav === 'train') { state.screen = 'train'; state.train = null; }
       else if (nav === 'mistakes') { state.screen = 'mistakes'; }
       else state.screen = 'explore';
       render();

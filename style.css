@@ -207,3 +207,23 @@ h1 { font-family: var(--serif); font-size: 31px; line-height: 1.05; letter-spaci
 .side-btn.active span i { color: #72a984; }
 .step-num { display: inline-grid; place-items: center; width: 17px; height: 17px; background: var(--cream); color: var(--bg); border-radius: 50%; font-size: 10px; font-weight: 700; margin-right: 7px; }
 .turn-pill.big { font-size: 13px; font-weight: 600; }
+
+.layout3 { flex: 1; display: flex; flex-direction: column; max-width: 1100px; width: 100%; margin: 0 auto; }
+.sidenav { display: flex; gap: 6px; padding: 14px 30px 0; }
+.snv { color: var(--muted); font-size: 12px; padding: 7px 12px; border-radius: 4px; border: 1px solid transparent; }
+.snv:hover { color: var(--ink); }
+.snv.active { color: var(--green); background: #2b3231; }
+.home { max-width: 760px; margin: 0 auto; padding: 60px 24px; }
+.home h1 { font-size: 40px; }
+.home-grid { display: flex; flex-direction: column; gap: 12px; margin-top: 30px; }
+.home-card { text-align: left; background: var(--panel); border: 1px solid var(--line); border-radius: 7px; padding: 20px 22px; position: relative; width: 100%; }
+.home-card:hover { border-color: #668d75; background: var(--panel-2); }
+.home-card-title { font-family: var(--serif); font-size: 20px; color: var(--cream); font-weight: 600; margin-bottom: 5px; display: flex; align-items: center; gap: 10px; }
+.home-card p { color: var(--muted); font-size: 12px; margin: 0; line-height: 1.55; padding-right: 70px; }
+.home-go { position: absolute; right: 20px; top: 50%; transform: translateY(-50%); color: var(--green); font-size: 12px; font-weight: 600; }
+@media (max-width: 820px) {
+  .sidenav { padding: 12px 14px 0; flex-wrap: wrap; }
+  .home { padding: 34px 16px; }
+  .home-card p { padding-right: 0; }
+  .home-go { position: static; display: inline-block; margin-top: 10px; transform: none; }
+}
