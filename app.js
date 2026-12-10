@@ -91,7 +91,18 @@ const state = {
   viewNode: null,
 };
 
-function currentNode() { return state.path[state.path.length - 1]; }
+const START_NODE = {
+  fenAfter: 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/PPPPPPPP/RNBQKBNR w KQkq - 0 1',
+  eval: 0.3,
+  note: 'Nothing played yet. The Vienna Game begins with 1.e4 — play it on the board or use the arrow keys to step through the repertoire. At any point you can branch into sidelines using the panel on the right.',
+  ply: 0,
+  color: 'b',
+  san: '',
+  lineName: null,
+  parent: null,
+};
+START_NODE.children = [opening.tree];
+function currentNode() { return state.path.length ? state.path[state.path.length - 1] : START_NODE; }
 
 function renderPosition(fen) {
   const chess = new Chess(fen);
@@ -235,7 +246,7 @@ function exploreHtml() {
       <div class="explore-grid">
         <div>
           <div class="board-wrap">
-            <div class="board" id="board">${boardHtml(node.fenAfter, { lastMove: node.parent ? [node.from, node.to] : null, arrows: node.arrows, selected: state.selected })}</div>
+            <div class="board" id="board">${boardHtml(node.fenAfter, { lastMove: node.parent && node.from ? [node.from, node.to] : null, arrows: node.arrows, selected: state.selected })}</div>
             <div class="board-under">
               <div class="turn-pill">${chess.turn() === 'w' ? 'White' : 'Black'} to move</div>
               <div class="board-actions">
@@ -246,10 +257,10 @@ function exploreHtml() {
               </div>
             </div>
           </div>
-          <div class="move-panel">
+          ${state.path.length ? `<div class="move-panel">
             <div class="tag">Line</div>
             <div class="move-seq">${moveListHtml(state.path, idx)}</div>
-          </div>
+          </div>` : ''}
           <div class="lesson">
             <div>
               <p>${esc(node.note)}</p>
@@ -728,7 +739,7 @@ function flashFeedback() {
 
 function navAction(action) {
   const idx = state.path.length - 1;
-  if (action === 'first') state.path = [opening.tree];
+  if (action === 'first') state.path = [];
   else if (action === 'prev' && idx > 0) state.path.pop();
   else if (action === 'next' && currentNode().children.length) state.path.push(currentNode().children[0]);
   else if (action === 'last') {
@@ -757,7 +768,7 @@ function bindEvents() {
       else state.screen = 'explore';
       render();
     }));
-  document.querySelector('[data-home]')?.addEventListener('click', () => { state.screen = 'explore'; state.path = [opening.tree]; render(); });
+  document.querySelector('[data-home]')?.addEventListener('click', () => { state.screen = 'explore'; state.path = []; render(); });
   document.querySelectorAll('[data-var-check]').forEach(el =>
     el.addEventListener('change', () => {
       if (el.checked) state.selectedVariations.add(el.dataset.varCheck);
