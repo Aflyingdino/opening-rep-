@@ -92,7 +92,7 @@ const state = {
 };
 
 const START_NODE = {
-  fenAfter: 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/PPPPPPPP/RNBQKBNR w KQkq - 0 1',
+  fenAfter: 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',
   eval: 0.3,
   note: 'Nothing played yet. The Vienna Game begins with 1.e4 — play it on the board or use the arrow keys to step through the repertoire. At any point you can branch into sidelines using the panel on the right.',
   ply: 0,
