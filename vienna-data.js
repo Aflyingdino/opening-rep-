@@ -26,13 +26,13 @@ export const OPENINGS = [
               children: [
                 {
                   san: 'Nf6',
-                  lineName: '2...Nf6 — the main reply',
+                  lineName: 'Falkbeer Variation',
                   note: 'The main line. Black attacks e4 and develops. White now chooses between the sharp Vienna Gambit (3.f4), the positional 3.Bc4 and the fianchetto Mieses line 3.g3.',
                   eval: 0.2,
                   children: [
                     {
                       san: 'f4',
-                      lineName: 'Vienna Gambit (3.f4)',
+                      lineName: 'Vienna Gambit',
                       note: 'The Vienna Gambit — White\'s most ambitious try. Like a King\'s Gambit but with Nc3 already played, White sacrifices the f-pawn to rip open the f-file and build a broad centre. Black\'s best answer is the counterstrike 3...d5.',
                       eval: 0.2,
                       arrows: [['f2', 'f4']],
@@ -60,7 +60,7 @@ export const OPENINGS = [
                                       children: [
                                         {
                                           san: 'Be7',
-                                          lineName: 'Vienna Gambit main line: 5...Be7',
+                                          lineName: 'Vienna Gambit — Main Line',
                                           note: 'The solid main line — Black develops, avoids pins, and prepares to castle. White now builds the centre with d4.',
                                           eval: 0.1,
                                           children: [
@@ -102,7 +102,7 @@ export const OPENINGS = [
                                                         },
                                                         {
                                                           san: 'c5',
-                                                          lineName: 'Gambit main line: 7...c5 counterplay',
+                                                          lineName: 'Vienna Gambit — c5 Counterplay',
                                                           note: 'The modern alternative — Black attacks the d4/e5 chain at its base immediately. White should maintain the tension and castle.',
                                                           eval: 0.1,
                                                           children: [
@@ -124,7 +124,7 @@ export const OPENINGS = [
                                         },
                                         {
                                           san: 'Bc5',
-                                          lineName: 'Gambit: the greedy 5...Bc5?!',
+                                          lineName: 'Vienna Gambit — 5...Bc5?!',
                                           note: 'Natural but inaccurate — the bishop is exposed and White can set serious problems with 6.Qe2!, pinning the e4-knight to the king along the e-file.',
                                           eval: 0.4,
                                           children: [
@@ -149,7 +149,7 @@ export const OPENINGS = [
                                                 },
                                                 {
                                                   san: 'Nc6',
-                                                  lineName: 'Gambit: 6...Nc6 defence',
+                                                  lineName: 'Vienna Gambit — 6...Nc6',
                                                   note: 'Black defends the knight sensibly. White continues d3, challenging the knight and forcing Black to decide.',
                                                   eval: 0.4,
                                                   children: [
@@ -167,7 +167,7 @@ export const OPENINGS = [
                                         },
                                         {
                                           san: 'Nc6',
-                                          lineName: 'Gambit: 5...Nc6 development',
+                                          lineName: 'Vienna Gambit — 5...Nc6',
                                           note: 'Solid development. White continues in main-line fashion with d4; Black will chip at the centre with ...Bc5/...Bg4/...f6.',
                                           eval: 0.2,
                                           children: [
@@ -183,7 +183,7 @@ export const OPENINGS = [
                                     },
                                     {
                                       san: 'Qf3',
-                                      lineName: 'Gambit sideline: 5.Qf3?!',
+                                      lineName: 'Vienna Gambit — 5.Qf3?!',
                                       note: 'The old romantic line, but inaccurate — the queen is exposed and Black defends comfortably while gaining time on it.',
                                       eval: -0.1,
                                       children: [
@@ -197,7 +197,7 @@ export const OPENINGS = [
                                     },
                                     {
                                       san: 'd3',
-                                      lineName: 'Gambit sideline: 5.d3?!',
+                                      lineName: 'Vienna Gambit — 5.d3?!',
                                       note: 'Challenging the knight immediately looks logical but fails to a central counterblow.',
                                       eval: -0.2,
                                       children: [
@@ -232,7 +232,7 @@ export const OPENINGS = [
                         },
                         {
                           san: 'exf4',
-                          lineName: 'Gambit Accepted: 3...exf4?',
+                          lineName: 'Vienna Gambit Accepted',
                           note: 'Accepting the gambit is exactly what White wants — unlike in the King\'s Gambit, the knight on c3 gives White extra central control.',
                           eval: 0.5,
                           children: [
@@ -257,7 +257,7 @@ export const OPENINGS = [
                                 },
                                 {
                                   san: 'd5',
-                                  lineName: 'Gambit Accepted: counter with 4...d5',
+                                  lineName: 'Vienna Gambit Accepted — 4...d5',
                                   note: 'Black\'s only active try — sacrificing back immediately to free the pieces.',
                                   eval: 0.4,
                                   children: [
@@ -275,7 +275,7 @@ export const OPENINGS = [
                         },
                         {
                           san: 'd6',
-                          lineName: 'Gambit declined: 3...d6',
+                          lineName: 'Vienna Gambit Declined — 3...d6',
                           note: 'Solid but passive — Black defends e5 and cedes White a free hand in the centre.',
                           eval: 0.4,
                           children: [
@@ -289,7 +289,7 @@ export const OPENINGS = [
                         },
                         {
                           san: 'Nc6',
-                          lineName: 'Gambit declined: 3...Nc6',
+                          lineName: 'Vienna Gambit Declined — 3...Nc6',
                           note: 'Black develops and keeps the tension, but the knight will be exposed after the centre opens.',
                           eval: 0.3,
                           children: [
@@ -320,14 +320,14 @@ export const OPENINGS = [
                     },
                     {
                       san: 'Bc4',
-                      lineName: 'Vienna Game proper (3.Bc4)',
+                      lineName: 'Vienna Game — 3.Bc4',
                       note: 'The classical Vienna development — White eyes f7 and prepares a slow, dangerous attacking setup with d3, f4, Nf3 and a kingside build-up. Black must know the one accurate equaliser.',
                       eval: 0.2,
                       arrows: [['f1', 'c4']],
                       children: [
                         {
                           san: 'Nxe4',
-                          lineName: '3...Nxe4! — the equaliser',
+                          lineName: '3.Bc4 — Nxe4 Counter',
                           note: 'The critical test, known since the 19th century: Black grabs the central pawn. White\'s only serious try is the sharp 4.Qh5 — everything else just gives Black easy equality.',
                           eval: 0.0,
                           children: [
@@ -349,7 +349,7 @@ export const OPENINGS = [
                                       children: [
                                         {
                                           san: 'Nc6',
-                                          lineName: 'The famous Nc6/Nb5 melee',
+                                          lineName: 'Nb5 Melee Line',
                                           note: 'The main line, leading to the wildest position in the Vienna. White\'s best try is the piece sacrifice 6.Nb5!?',
                                           eval: 0.0,
                                           children: [
@@ -427,7 +427,7 @@ export const OPENINGS = [
                                         },
                                         {
                                           san: 'Be7',
-                                          lineName: 'Quiet defence: 5...Be7',
+                                          lineName: '3.Bc4 — 5...Be7',
                                           note: 'The solid alternative — Black avoids the melee, develops, and prepares castling. White gets nothing.',
                                           eval: 0.0,
                                           children: [
@@ -447,7 +447,7 @@ export const OPENINGS = [
                             },
                             {
                               san: 'Nxe4',
-                              lineName: '4.Nxe4 — no advantage',
+                              lineName: '3.Bc4 — 4.Nxe4',
                               note: 'White recaptures but gets nothing — the symmetrical centre after Black\'s next is dead equal.',
                               eval: 0.0,
                               children: [
@@ -463,7 +463,7 @@ export const OPENINGS = [
                         },
                         {
                           san: 'Nc6',
-                          lineName: '3...Nc6 — the attacking setup',
+                          lineName: '3.Bc4 — 3...Nc6',
                           note: 'The most common reply at club level — and exactly what the Vienna player wants. White now builds the patented Vienna attacking formation.',
                           eval: 0.3,
                           children: [
@@ -499,7 +499,7 @@ export const OPENINGS = [
                                         },
                                         {
                                           san: 'exf4',
-                                          lineName: 'Bc4 system: grabbing 5...exf4',
+                                          lineName: '3.Bc4 — 5...exf4',
                                           note: 'Black grabs the f4-pawn — greedy, and exactly the kind of move the Vienna system punishes.',
                                           eval: 0.3,
                                           children: [
@@ -517,7 +517,7 @@ export const OPENINGS = [
                                 },
                                 {
                                   san: 'Na5',
-                                  lineName: 'Bc4 system: 4...Na5 chasing the bishop',
+                                  lineName: '3.Bc4 — 4...Na5',
                                   note: 'Black spends a tempo to trade the dangerous c4-bishop — but loses time.',
                                   eval: 0.4,
                                   children: [
@@ -535,7 +535,7 @@ export const OPENINGS = [
                         },
                         {
                           san: 'Bc5',
-                          lineName: '3...Bc5 sideline',
+                          lineName: '3.Bc4 — 3...Bc5',
                           note: 'Black develops the bishop. Playable, but White reaches the system setup unchallenged.',
                           eval: 0.3,
                           children: [
@@ -551,14 +551,14 @@ export const OPENINGS = [
                     },
                     {
                       san: 'g3',
-                      lineName: 'Mieses Variation (3.g3)',
+                      lineName: 'Mieses Variation',
                       note: 'The Mieses — White fianchettoes and plays a positional, reversed-King\'s-Indian style game. Less sharp than 3.f4 but very hard for Black to play against without preparation.',
                       eval: 0.2,
                       arrows: [['g2', 'g3']],
                       children: [
                         {
                           san: 'd5',
-                          lineName: 'Mieses: the principled 3...d5',
+                          lineName: 'Mieses — 3...d5',
                           note: 'The critical reply — Black must strike in the centre before White consolidates the fianchetto.',
                           eval: 0.1,
                           children: [
@@ -601,7 +601,7 @@ export const OPENINGS = [
                         },
                         {
                           san: 'Bc5',
-                          lineName: 'Mieses: 3...Bc5 development',
+                          lineName: 'Mieses — 3...Bc5',
                           note: 'Black develops and waits. White sticks to the system.',
                           eval: 0.2,
                           children: [
@@ -619,13 +619,13 @@ export const OPENINGS = [
                 },
                 {
                   san: 'Nc6',
-                  lineName: '2...Nc6 — the second main line',
+                  lineName: 'Max Lange Defence',
                   note: 'The other main defence. Black develops without committing the king\'s knight. White\'s most dangerous setup remains the f4 thrust.',
                   eval: 0.2,
                   children: [
                     {
                       san: 'f4',
-                      lineName: '2...Nc6 3.f4 — Hamppe-style gambit play',
+                      lineName: 'Hamppe Variation',
                       note: 'White plays the Vienna Gambit anyway. Now taking on f4 is far more natural since ...d5 is no longer available in one move.',
                       eval: 0.2,
                       arrows: [['f2', 'f4']],
@@ -656,7 +656,7 @@ export const OPENINGS = [
                                 },
                                 {
                                   san: 'Nf6',
-                                  lineName: '2...Nc6 gambit: solid 4...Nf6',
+                                  lineName: 'Hamppe — 4...Nf6',
                                   note: 'Black develops instead of grabbing. Now White can transpose back toward normal Vienna waters.',
                                   eval: 0.3,
                                   children: [
@@ -672,7 +672,7 @@ export const OPENINGS = [
                             },
                             {
                               san: 'd4',
-                              lineName: 'The romantic 4.d4!? — Steinitz-style',
+                              lineName: 'Steinitz Gambit Line',
                               note: 'A wild gambit continuation for aggressive players: White sacrifices even more for a massive centre.',
                               eval: 0.1,
                               children: [
@@ -696,7 +696,7 @@ export const OPENINGS = [
                         },
                         {
                           san: 'd6',
-                          lineName: '2...Nc6: declining with 3...d6',
+                          lineName: 'Hamppe Declined — 3...d6',
                           note: 'Black solidifies e5 and declines the pawn — safe but passive.',
                           eval: 0.3,
                           children: [
@@ -712,7 +712,7 @@ export const OPENINGS = [
                     },
                     {
                       san: 'Bc4',
-                      lineName: '2...Nc6 3.Bc4 — transpositional play',
+                      lineName: '2...Nc6 — 3.Bc4',
                       note: 'White can also enter the system directly. After 3...Nf6 the game transposes into the 2...Nf6 3.Bc4 Nc6 lines — one reason the Vienna is so economical to learn.',
                       eval: 0.2,
                       children: [
@@ -733,7 +733,7 @@ export const OPENINGS = [
                     },
                     {
                       san: 'g3',
-                      lineName: '2...Nc6 3.g3 — Mieses vs Nc6',
+                      lineName: 'Mieses — 2...Nc6',
                       note: 'The Mieses setup also works here. White fianchettoes and plays the reversed King\'s Indian structure.',
                       eval: 0.2,
                       children: [
@@ -749,7 +749,7 @@ export const OPENINGS = [
                 },
                 {
                   san: 'Bc5',
-                  lineName: 'Sideline: 2...Bc5',
+                  lineName: '2...Bc5',
                   note: 'Black develops the bishop early — playable but slightly passive since it doesn\'t challenge White\'s plans.',
                   eval: 0.3,
                   children: [
@@ -763,7 +763,7 @@ export const OPENINGS = [
                 },
                 {
                   san: 'd6',
-                  lineName: 'Sideline: 2...d6',
+                  lineName: '2...d6',
                   note: 'A passive Philidor-style setup. White has a free hand.',
                   eval: 0.3,
                   children: [
@@ -777,7 +777,7 @@ export const OPENINGS = [
                 },
                 {
                   san: 'f5',
-                  lineName: 'Sideline: 2...f5?! — the Vienna Counter-Gambit',
+                  lineName: 'Vienna Counter-Gambit',
                   note: 'The mirror gambit! Aggressive but simply unsound — Black is a full tempo down on White\'s King\'s Gambit ideas.',
                   eval: 0.4,
                   children: [

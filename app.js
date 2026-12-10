@@ -197,7 +197,7 @@ function exploreHtml() {
   const idx = state.path.length - 1;
   const evalPct = Math.min(92, Math.max(8, 50 + node.eval * 18));
   const children = node.children;
-  const mainlineLabel = node.lineName || (node.ply === 0 ? 'The first move' : `${Math.floor(node.ply / 2) + 1}${node.color === 'w' ? '.' : '...'} ${node.san}`);
+  const mainlineLabel = displayName(node);
   const inner = `
     <main class="main">
       <div class="breadcrumb"><span>Vienna Game</span><span>›</span><span class="current">Study &amp; explore</span></div>
@@ -387,7 +387,7 @@ function trainScreenHtml() {
     <div class="train-head">
       <div>
         <div class="eyebrow">${stageNames[t.stage] || ''}${t.mode === 'progression' ? ` · stage ${t.stage === 'teach' ? 1 : t.stage === 'quiz' ? 2 : 3} of 3` : ''}</div>
-        <h1 class="train-h2">${esc(t.linePath.find(n => n.lineName)?.lineName || 'Vienna main line')}</h1>
+        <h1 class="train-h2">${esc(displayName(t.leaf))}</h1>
       </div>
       <button class="secondary" data-exit-train="true">End session</button>
     </div>
@@ -407,7 +407,7 @@ function trainScreenHtml() {
         </div>
         <div class="lesson">
           <div>
-            ${noteNode ? `<h2>${esc(noteNode.lineName || (noteNode.color === 'w' ? `${Math.floor(noteNode.ply / 2) + 1}.` : `${Math.floor(noteNode.ply / 2) + 1}...`) + ' ' + noteNode.san)}</h2><p>${esc(noteNode.note)}</p>` : quiz || t.stage === 'solo' ? `<h2>No hints in this mode</h2><p>Play the move you believe belongs to the repertoire. The ideas behind each move are shown after the line or when you use the hint button.</p>` : ''}
+            ${noteNode ? `<h2>${esc(displayName(noteNode))}</h2><p>${esc(noteNode.note)}</p>` : quiz || t.stage === 'solo' ? `<h2>No hints in this mode</h2><p>Play the move you believe belongs to the repertoire. The ideas behind each move are shown after the line or when you use the hint button.</p>` : ''}
           </div>
         </div>
       </div>
@@ -465,7 +465,7 @@ function mistakeSessionHtml(ms) {
           <div class="board" id="board">${boardHtml(node.fenBefore, { selected: state.selected, arrows: ms.wrong > 1 || reveal ? [[node.from, node.to]] : null })}</div>
           <div class="board-under"><div class="turn-pill">White to move</div><div class="board-actions"><button data-skip-miss="true">skip →</button></div></div>
         </div>
-        <div class="lesson" style="margin-top:22px"><div>${reveal || ms.wrong > 0 ? `<h2>${esc(node.san)} — the idea</h2><p>${esc(node.note)}</p>` : `<h2>Position drill</h2><p>Play the correct repertoire move on the board. The explanation appears after your first attempt.</p>`}</div></div>
+        <div class="lesson" style="margin-top:22px"><div>${reveal || ms.wrong > 0 ? `<h2>${esc(displayName(node))}</h2><p>${esc(node.note)}</p>` : `<h2>Position drill</h2><p>Play the correct repertoire move on the board. The explanation appears after your first attempt.</p>`}</div></div>
       </div>
       <div class="eval-col"><div class="eval-card"><div class="eval-top"><strong>Drill</strong><span class="eval-value">${ms.index + 1}/${ms.queue.length}</span></div><div class="session-stats"><div class="ss-row"><span>Remaining after this</span><b>${ms.queue.length - ms.index - 1}</b></div><div class="ss-row"><span>Mistake count</span><b class="bad">${item.count}</b></div></div></div></div>
     </div>
@@ -504,6 +504,11 @@ function playSound(capture) {
     gain2.gain.exponentialRampToValueAtTime(0.001, t + 0.09);
     osc2.start(t); osc2.stop(t + 0.1);
   } catch {}
+}
+function displayName(node) {
+  let cur = node;
+  while (cur) { if (cur.lineName) return cur.lineName; cur = cur.parent; }
+  return 'Vienna Game';
 }
 function evalText(v) { return (v > 0 ? '+' : '') + v.toFixed(1); }
 function esc(s) { return String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
