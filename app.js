@@ -271,7 +271,7 @@ function trainSetupHtml() {
         <div class="setup-title"><span class="step-num">1</span> Choose variations — they're mixed into one session</div>
         <label class="var-row mainline-row">
           <input type="checkbox" data-var-check="mainline" ${sel.has('mainline') ? 'checked' : ''}>
-          <span class="var-name">Main line — Vienna Gambit, 5...Be7</span>
+          <span class="var-name">Main line (recommended start)</span>
           <span class="var-depth">core</span>
         </label>
         ${rows}
