@@ -227,3 +227,5 @@ h1 { font-family: var(--serif); font-size: 31px; line-height: 1.05; letter-spaci
   .home-card p { padding-right: 0; }
   .home-go { position: static; display: inline-block; margin-top: 10px; transform: none; }
 }
+.var-link { text-align: left; flex: 1; font-size: 12px; color: var(--ink); padding: 0; line-height: 1.4; }
+.var-link:hover { color: var(--green); text-decoration: underline; }
