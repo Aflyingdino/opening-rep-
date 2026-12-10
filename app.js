@@ -254,6 +254,7 @@ function exploreHtml() {
                 <button data-action="prev" ${!state.path.length ? 'disabled' : ''}>‹</button>
                 <button data-action="next" ${!children.length ? 'disabled' : ''}>›</button>
                 <button data-action="last" ${!children.length ? 'disabled' : ''}>›|</button>
+                <button data-autoplay="true" title="Play through the line">▶</button>
               </div>
             </div>
           </div>
@@ -292,12 +293,11 @@ function exploreHtml() {
 function trainSetupHtml() {
   const sel = state.selectedVariations;
   const rows = VARIATIONS.map(v => {
-    const depth = pathTo(v).length;
-    return `<label class="var-row">
+    return `<div class="var-row">
       <input type="checkbox" data-var-check="${v.id}" ${sel.has(String(v.id)) ? 'checked' : ''}>
-      <span class="var-name">${esc(v.lineName)}</span>
-      <span class="var-depth">${depth} ply</span>
-    </label>`;
+      <button class="var-name var-link" data-line-var="${v.id}" title="Practice this exact line start to finish">${esc(v.lineName)}</button>
+      <span class="var-depth">practice →</span>
+    </div>`;
   }).join('');
   const inner = `
   <main class="main">
@@ -306,7 +306,7 @@ function trainSetupHtml() {
     <p class="train-sub">Two steps: pick what, then pick how.</p>
     <div class="train-grid">
       <div class="train-setup-card">
-        <div class="setup-title"><span class="step-num">1</span> Choose variations — they're mixed into one session</div>
+        <div class="setup-title"><span class="step-num">1</span> Tick variations to mix — or click a name to practice that exact line</div>
         <label class="var-row mainline-row">
           <input type="checkbox" data-var-check="mainline" ${sel.has('mainline') ? 'checked' : ''}>
           <span class="var-name">Main line (recommended start)</span>
@@ -328,6 +328,11 @@ function trainSetupHtml() {
   return shellHtml(inner);
 }
 
+function firstLeaf(node) {
+  let n = node;
+  while (n.children.length) n = n.children[0];
+  return n;
+}
 function pickLeaf(selSet) {
   const chosen = [];
   function collect(node, inside) {
@@ -738,6 +743,7 @@ function flashFeedback() {
 }
 
 function navAction(action) {
+  clearInterval(typeof autoplayTimer !== 'undefined' ? autoplayTimer : null);
   const idx = state.path.length - 1;
   if (action === 'first') state.path = [];
   else if (action === 'prev' && idx > 0) state.path.pop();
@@ -749,8 +755,19 @@ function navAction(action) {
   render();
 }
 
+let autoplayTimer = null;
 function bindEvents() {
   setupDrag();
+  document.querySelector('[data-autoplay]')?.addEventListener('click', () => {
+    clearInterval(autoplayTimer);
+    autoplayTimer = setInterval(() => {
+      const n = currentNode();
+      if (!n.children.length || state.screen !== 'explore') { clearInterval(autoplayTimer); return; }
+      state.path.push(n.children[0]);
+      playSound(false);
+      render();
+    }, 1100);
+  });
   document.querySelectorAll('[data-square]').forEach(el =>
     el.addEventListener('click', () => handleSquareClick(el.dataset.square)));
   document.querySelectorAll('[data-action]').forEach(el =>
@@ -773,6 +790,12 @@ function bindEvents() {
     el.addEventListener('change', () => {
       if (el.checked) state.selectedVariations.add(el.dataset.varCheck);
       else state.selectedVariations.delete(el.dataset.varCheck);
+    }));
+  document.querySelectorAll('[data-line-var]').forEach(el =>
+    el.addEventListener('click', () => {
+      const v = NODES.find(n => n.id === Number(el.dataset.lineVar));
+      startSession('teach', firstLeaf(v));
+      render();
     }));
   document.querySelectorAll('[data-start-mode]').forEach(el =>
     el.addEventListener('click', () => {
