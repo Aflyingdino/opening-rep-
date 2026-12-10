@@ -250,8 +250,8 @@ function exploreHtml() {
             <div class="board-under">
               <div class="turn-pill">${chess.turn() === 'w' ? 'White' : 'Black'} to move</div>
               <div class="board-actions">
-                <button data-action="first" ${idx === 0 ? 'disabled' : ''}>|‹</button>
-                <button data-action="prev" ${idx === 0 ? 'disabled' : ''}>‹</button>
+                <button data-action="first" ${!state.path.length ? 'disabled' : ''}>|‹</button>
+                <button data-action="prev" ${!state.path.length ? 'disabled' : ''}>‹</button>
                 <button data-action="next" ${!children.length ? 'disabled' : ''}>›</button>
                 <button data-action="last" ${!children.length ? 'disabled' : ''}>›|</button>
               </div>
